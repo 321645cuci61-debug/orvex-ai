@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a12"><title>ORVEX AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 60% 12%,#21183a 0,transparent 38%),#090a12;color:#f4f1fb;font-family:Arial,sans-serif;min-height:100vh}
+header{height:62px;border-bottom:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between;padding:0 17px}
+.brand{font-weight:800;letter-spacing:3px;font-size:20px;display:flex;align-items:center;gap:9px}.brandmark{width:31px;height:31px;filter:drop-shadow(0 0 9px #9872ff66)}.topbtn,.nav button,.prompt,.tool,.send,.planbtn{border:1px solid #ffffff20;background:#151522;color:#eee9fa;border-radius:9px;padding:10px 13px;cursor:pointer}
+.topbtn{border:1px solid #378bff;color:#fff;background:linear-gradient(135deg,#1677ff,#345dff);font-weight:700;box-shadow:0 0 20px #287bff55;padding:11px 16px;transition:transform .2s,box-shadow .2s}.topbtn:hover{transform:translateY(-2px);box-shadow:0 5px 27px #287bff88}.topbtn:active{transform:scale(.97)}.topbtn span{margin-left:6px}
+main{max-width:850px;margin:auto;min-height:calc(100vh - 62px);padding:30px 18px 20px;display:flex;flex-direction:column}
+nav{display:flex;gap:9px;justify-content:center;margin:2px 0 30px;flex-wrap:wrap}
+nav button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:10px 15px;font-size:12px;font-weight:600;letter-spacing:.1px;border:1px solid #ffffff16;background:rgba(20,20,32,.82);color:#aaa6b8;border-radius:11px;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+nav button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav button:hover{transform:translateY(-2px);border-color:#8870bd88;background:#211c31;color:#eee8ff}
+nav button.active{background:linear-gradient(135deg,#302647,#211c32);border-color:#9c7de0;color:#fff;box-shadow:0 5px 22px #8a63db20}
+nav button.newchat{background:linear-gradient(135deg,#201a31,#151522);border-color:#70569f;color:#e0d2ff;font-weight:700}
+nav button.newchat svg{color:#c5a5ff}
+nav button:active{transform:scale(.97)}
+.view{display:none;flex:1}.view.active{display:flex;flex-direction:column}
+.welcome{text-align:center;margin:auto auto 35px;animation:welcomeIn .65s cubic-bezier(.2,.75,.25,1) both}.orb{width:68px;height:68px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#b99aff,#382653 60%,#15101e);font-size:30px;font-weight:bold;box-shadow:0 0 50px #8b65db55}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#b99aff;font-weight:bold}.welcome h1,.pricing h1{font-size:clamp(28px,6vw,42px);margin:13px 0;letter-spacing:-1px}.welcome h1 em,.pricing h1 em{font-style:normal;color:#b99aff}.muted{color:#9a96a9;font-size:14px;line-height:1.6}
+.prompts{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:28px;animation:welcomeIn .8s .08s both}.prompt{font-size:12px;color:#c9c3d7;transition:transform .2s,border-color .2s,background .2s}.prompt:hover{transform:translateY(-3px);border-color:#9474d5;background:#211b32}
+.composer{position:relative;display:flex;gap:8px;align-items:flex-end;background:#141420;border:1px solid #ffffff2a;border-radius:15px;padding:10px}
+textarea{flex:1;min-width:0;resize:vertical;min-height:43px;max-height:130px;background:transparent;border:0;outline:0;color:white;padding:12px 4px;font:14px Arial}
+textarea::placeholder{color:#777487}.tool{padding:10px 12px;color:#bfb5d5}.send{background:#b99aff;color:#170f24;border:0;font-weight:bold;padding:12px 15px}
+.note{text-align:center;color:#686579;font-size:10px;margin-top:11px}
+.messages{flex:1;overflow:auto;padding:10px 0 25px}.msg{padding:14px 16px;border-radius:12px;background:#171624;border:1px solid #ffffff18;margin:12px 0;max-width:88%;font-size:14px;line-height:1.6}.msg.user{margin-left:auto;background:#241d38}.msg strong{color:#c2aaff;font-size:11px}
+.pricing{text-align:center;margin:auto;padding:18px 0}.switch{display:inline-flex;gap:4px;padding:4px;background:#171624;border:1px solid #ffffff1c;border-radius:10px;margin:22px 0}.switch button{border:0;background:transparent;color:#aaa4b8;padding:10px 14px;border-radius:7px}.switch button.active{background:#34294b;color:#fff}
+.card{max-width:410px;margin:auto;text-align:left;padding:25px;border:1px solid #9875dc88;border-radius:17px;background:linear-gradient(145deg,#211a35,#11111b);box-shadow:0 20px 60px #0005}
+.tag{font-size:10px;letter-spacing:2px;color:#c2aaff;font-weight:bold}.price{font-size:38px;font-weight:bold;margin:12px 0}.price small{font-size:13px;color:#aaa4b8;font-weight:normal}
+ul{padding:0;list-style:none;line-height:2.3;font-size:13px;color:#ded9e9}li:before{content:"✓";color:#b99aff;margin-right:10px}
+.planbtn{width:100%;background:#b99aff;color:#170f24;border:0;font-weight:bold;padding:14px}.fine{font-size:10px;color:#817b90;line-height:1.5;text-align:center;margin-top:12px}
+.empty{text-align:center;margin:auto;color:#aaa}.empty h2{color:white}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#29233b;border:1px solid #9275cb;padding:12px 15px;border-radius:10px;font-size:12px;max-width:90%;text-align:center}
+.attach{display:none;position:absolute;bottom:60px;left:8px;background:#242136;border:1px solid #ffffff2a;border-radius:10px;padding:8px;z-index:2}.attach label{display:block;padding:10px;font-size:12px;cursor:pointer}.attach input{display:none}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softGlow{0%,100%{box-shadow:0 0 16px #287bff44}50%{box-shadow:0 0 25px #287bff77}}
+.topbtn{animation:softGlow 3.8s ease-in-out infinite}
+@media(min-width:700px){main{padding-top:38px}nav{justify-content:flex-start}}
+</style></head>
+<body>
+<header><div class="brand"><svg class="brandmark" viewBox="0 0 40 40" aria-label="ORVEX logo"><path d="M7 25C9 12 25 5 34 13c6 6 0 17-10 19-8 2-16-1-18-7" fill="none" stroke="#ad8aff" stroke-width="3" stroke-linecap="round"/><path d="M10 28 30 10" stroke="#eee7ff" stroke-width="1.7" stroke-linecap="round"/><circle cx="31" cy="10" r="2.5" fill="#cbb4ff"/></svg><span>ORVEX</span></div><button class="topbtn" onclick="show('premium')">Planı Yükselt <span>↗</span></button></header>
+<main>
+<nav>
+<button class="newchat" onclick="newChat()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8h7l4 4V20H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z"/><path d="M14 4v4h4M12 11v6M9 14h6"/></svg><span>Yeni sohbet</span></button>
+<button class="active" onclick="show('chat',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H18a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 17.5Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg><span>Sohbet</span></button>
+<button onclick="show('history',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.3-5.8L3.5 8.5"/><path d="M3.5 4.5v4h4M12 7v5l3.2 2"/></svg><span>Geçmiş</span></button>
+<button onclick="show('settings',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.2 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5L8 14.4l1.1-.9a7 7 0 0 1 0-1.9L8 10.7l1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.6-.9l.3-1.5h3l.2 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.9Z"/></svg><span>Ayarlar</span></button>
+</nav>
+<section id="chat" class="view active">
+<div id="welcome" class="welcome"><div class="eyebrow">THINK BEYOND LIMITS</div><h1>Bugün neyi <em>keşfediyoruz?</em></h1><p class="muted">Fikirlerini geliştir, sorularını sor ve üretmeye başla.</p><div class="prompts"><button class="prompt" onclick="fill('Yeni bir proje fikri bulmama yardım et.')">✦ Bir fikir geliştir</button><button class="prompt" onclick="fill('Bu konuyu basitçe açıkla: ')">▧ Bir konuyu öğren</button><button class="prompt" onclick="fill('Bana yaratıcı öneriler sun.')">✧ Yaratıcı öneriler</button></div></div>
+<div id="messages" class="messages" style="display:none"></div>
+<div class="composer"><button class="tool" onclick="toggleAttach()">＋</button><div id="attach" class="attach"><label>📎 Dosya ekle<input type="file" onchange="filePicked(this)"></label><label>▧ Fotoğraf ekle<input type="file" accept="image/*" onchange="filePicked(this)"></label></div><textarea id="prompt" placeholder="ORVEX'e bir şey sor..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send()}"></textarea><button class="tool" onclick="voice()">🎙</button><button class="send" onclick="send()">↑</button></div><div class="note">ORVEX yanıtları hatalı olabilir. Önemli bilgileri kontrol et.</div>
+</section>
+<section id="premium" class="view"><div class="pricing"><div class="eyebrow">ORVEX MEMBERSHIP</div><h1>Daha fazlasını <em>keşfet.</em></h1><p class="muted">Üretimini hızlandıran gelişmiş özelliklerle sınırlarını genişlet.</p><div class="switch"><button id="monthly" onclick="setAnnual(false)">Aylık</button><button id="yearly" class="active" onclick="setAnnual(true)">Yıllık · 2 ay avantajlı</button></div><div class="card"><div class="tag">♛ ORVEX PREMIUM</div><div class="price" id="price">$50.00 <small>/ yıl</small></div><p class="muted" id="priceinfo">Yıllık tek ödeme · Aylık ortalama $4.17</p><ul><li>Daha yüksek kullanım limitleri</li><li>Gelişmiş AI özellikleri</li><li>Dosya ve görsel analizi*</li><li>Daha hızlı yanıt deneyimi</li><li>Öncelikli erişim*</li></ul><button class="planbtn" onclick="toast('Ödeme sistemi henüz bağlı değil. Bu prototipte ödeme alınmaz.')">Premium'u seç →</button><div class="fine">* Bu özellikler gerçek AI altyapısı bağlandığında etkinleştirilecek. Bu prototipte ödeme alınmaz.</div></div></div></section>
+<section id="history" class="view"><div class="empty"><h2>Sohbet geçmişi</h2><p>Henüz kaydedilmiş sohbet yok.</p></div></section>
+<section id="settings" class="view"><div class="empty"><h2>Ayarlar</h2><p>Hesap ve görünüm ayarları sonraki aşamada eklenecek.</p></div></section>
+</main>
+<script>
+let annual=true,history=[];
+function newChat(){conversation=[];document.getElementById('prompt').value='';document.getElementById('messages').innerHTML='';document.getElementById('messages').style.display='none';document.getElementById('welcome').style.display='block';show('chat',document.querySelector('nav button:nth-child(2)'))}
+function show(id,btn){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else if(id==='chat')document.querySelector('nav button').classList.add('active')}
+function setAnnual(v){annual=v;document.getElementById('monthly').classList.toggle('active',!v);document.getElementById('yearly').classList.toggle('active',v);document.getElementById('price').innerHTML=v?'$50.00 <small>/ yıl</small>':'$5.00 <small>/ ay</small>';document.getElementById('priceinfo').textContent=v?'Yıllık tek ödeme · Aylık ortalama $4.17':'Aylık ödeme · Yenilemeyi istediğin zaman iptal et'}
+function fill(t){document.getElementById('prompt').value=t;document.getElementById('prompt').focus()}
+let conversation=[];let sending=false;
+async function send(){
+ const el=document.getElementById('prompt'),t=el.value.trim();
+ if(!t||sending)return;
+ el.value='';document.getElementById('welcome').style.display='none';
+ const box=document.getElementById('messages');box.style.display='block';
+ addMessage('SEN',t,'user');conversation.push({role:'user',content:t});
+ const pending=addMessage('ORVEX','Yanıt hazırlanıyor…','assistant');
+ sending=true;document.querySelector('.send').disabled=true;
+ try{
+  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:conversation})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'Şu anda yanıt alınamadı.');
+  pending.lastChild.textContent=data.reply||'Yanıt boş geldi.';
+  conversation.push({role:'assistant',content:data.reply||''});
+ }catch(err){
+  pending.lastChild.textContent=err.message||'Bağlantı kurulamadı. Biraz sonra tekrar dene.';
+  conversation.pop();
+ }finally{sending=false;document.querySelector('.send').disabled=false;box.scrollTop=box.scrollHeight;el.focus();}
+}
+function addMessage(label,text,kind){
+ const box=document.getElementById('messages'),node=document.createElement('div');node.className='msg '+(kind==='user'?'user':'');
+ const title=document.createElement('strong');title.textContent=label;node.appendChild(title);node.appendChild(document.createElement('br'));
+ const body=document.createElement('span');body.textContent=text;node.appendChild(body);box.appendChild(node);box.scrollTop=box.scrollHeight;return node;
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleAttach(){let a=document.getElementById('attach');a.style.display=a.style.display==='block'?'none':'block'}
+function filePicked(i){if(i.files[0])toast(i.files[0].name+' seçildi. Bu prototipte sunucuya yüklenmez.');document.getElementById('attach').style.display='none'}
+function voice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Bu tarayıcı sesle yazmayı desteklemiyor.');return}let r=new SR();r.lang='tr-TR';r.onresult=e=>document.getElementById('prompt').value+=e.results[0][0].transcript;r.start()}
+function toast(t){let n=document.createElement('div');n.className='toast';n.textContent=t;document.body.appendChild(n);setTimeout(()=>n.remove(),3000)}
+</script></body></html>
